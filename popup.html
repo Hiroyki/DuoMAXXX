@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DuoMAXXX</title>
+<style>
+  @font-face { font-family:"Nunito"; src:url("fonts/nunito-latin.woff2") format("woff2");
+    font-weight:200 1000; font-display:block }
+
+  :root {
+    --g:#58cc02; --gd:#46a302; --g-soft:#d7ffb8;
+    --ink:#3c3c3c; --mute:#9a9a9a; --line:#ececec; --bg:#f7f7f7;
+    --off:#b8b8b8; --offd:#9c9c9c;
+    --red:#ff4b4b; --red-soft:#ffe1e1; --gold:#ffc800; --gold-soft:#fff3c4;
+    --blue:#1cb0f6; --blue-d:#1899d6;
+  }
+  * { box-sizing:border-box }
+  html,body { overflow-x:hidden }
+  body { margin:0; width:290px; padding:10px; background:var(--bg); color:var(--ink);
+    font:15px/1.35 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased }
+
+  .card { background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 2px 0 var(--line) }
+
+  /* header */
+  .top { position:relative; padding:20px 18px 6px; text-align:center; background:var(--g);
+    border-radius:0 0 50% 50% / 0 0 26px 26px; transition:background .3s }
+  .off .top { background:var(--off) }
+  /* gelembung dekoratif */
+  .top::before, .top::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.16) }
+  .top::before { width:70px; height:70px; left:-18px; top:-22px }
+  .top::after  { width:40px; height:40px; right:22px; top:16px }
+
+  /* Duo: wadah lompat (.duo) > wadah idle (.bob) > gambar */
+  .duo { position:relative; z-index:1; width:100px; height:100px; margin:0 auto; cursor:pointer; outline:none }
+  .duo:focus-visible { outline:3px solid #fff; outline-offset:4px; border-radius:50% }
+  .duo::after { content:""; position:absolute; left:50%; bottom:2px; width:56px; height:9px; margin-left:-28px;
+    border-radius:50%; background:rgba(0,0,0,.16); animation:shadow 2.4s ease-in-out infinite }
+  .bob { position:relative; z-index:1; width:100%; height:100%; animation:bob 2.4s ease-in-out infinite }
+  .duo img { display:block; width:100%; height:100%; transform-origin:50% 90%;
+    animation:flex 4.8s ease-in-out infinite; transition:filter .3s }
+
+  @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+  @keyframes shadow { 0%,100% { transform:scaleX(1); opacity:1 } 50% { transform:scaleX(.8); opacity:.6 } }
+  @keyframes flex {
+    0%,70%,100% { transform:scale(1) rotate(0) }
+    74% { transform:scale(1.06,.92) }
+    79% { transform:scale(.95,1.08) rotate(-4deg) }
+    84% { transform:scale(1.04,.97) rotate(4deg) }
+    89% { transform:scale(1) rotate(0) }
+  }
+  .duo.jump { animation:jump .7s cubic-bezier(.3,.7,.4,1) }
+  @keyframes jump {
+    0% { transform:translateY(0) scale(1.1,.85) }
+    35% { transform:translateY(-26px) scale(.92,1.1) rotate(-180deg) }
+    65% { transform:translateY(-14px) rotate(-360deg) }
+    85% { transform:translateY(0) scale(1.08,.9) rotate(-360deg) }
+    100% { transform:translateY(0) scale(1) rotate(-360deg) }
+  }
+  .duo.wiggle { animation:wiggle .5s ease-in-out }
+  @keyframes wiggle { 0%,100% { transform:rotate(0) } 20% { transform:rotate(-12deg) } 40% { transform:rotate(10deg) }
+    60% { transform:rotate(-6deg) } 80% { transform:rotate(4deg) } }
+  .off .duo img { filter:grayscale(1); animation:sad 3.6s ease-in-out infinite }
+  .off .bob { animation:none; transform:translateY(4px) }
+  .off .duo::after { animation:none; opacity:.5 }
+  @keyframes sad { 0%,100% { transform:rotate(-8deg) scale(.96) } 50% { transform:rotate(-10deg) scale(.95,.93) } }
+  .duo.droop { animation:droop .55s ease-out }
+  @keyframes droop { 0% { transform:translateY(0) } 40% { transform:translateY(8px) scale(1.06,.86) } 100% { transform:translateY(0) } }
+
+  /* judul */
+  .name { margin:0; padding:14px 16px 0; font-size:31px; font-weight:900; letter-spacing:-.5px; text-align:center; line-height:1.1 }
+  .name span { color:var(--g); transition:color .3s }
+  .off .name span { color:var(--off) }
+  .tag { display:table; margin:8px auto 0; padding:4px 12px; border-radius:999px; font-size:12.5px; font-weight:800;
+    background:var(--g-soft); color:var(--gd); transition:background .3s, color .3s }
+  .off .tag { background:#efefef; color:var(--mute) }
+
+  .body { padding:16px 16px 18px }
+
+  /* tombol utama */
+  .big { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:14px; border:0;
+    border-radius:999px; font:inherit; font-size:17px; font-weight:900; letter-spacing:1px; text-transform:uppercase;
+    color:#fff; background:var(--g); box-shadow:0 5px 0 var(--gd); cursor:pointer;
+    transition:background .25s, box-shadow .25s, transform .08s }
+  .big:hover { filter:brightness(1.05) }
+  .big:active { transform:translateY(5px); box-shadow:0 0 0 var(--gd) }
+  .big .dot { width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.3) }
+  .off .big { background:var(--off); box-shadow:0 5px 0 var(--offd) }
+  .off .big .dot { background:rgba(255,255,255,.6); box-shadow:none }
+  .big:focus-visible { outline:3px solid var(--blue); outline-offset:4px }
+
+  /* kartu status */
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px }
+  .stat { padding:12px 10px 11px; border:2px solid var(--line); border-radius:22px; text-align:center;
+    transition:opacity .3s }
+  .stat .bubble { width:40px; height:40px; margin:0 auto 6px; border-radius:50%; display:grid; place-items:center }
+  .stat svg { width:22px; height:22px }
+  .stat b { display:block; font-size:14px; font-weight:900 }
+  .stat em { display:inline-block; margin-top:4px; padding:2px 9px; border-radius:999px; font-style:normal;
+    font-size:11.5px; font-weight:900 }
+  .stat.h .bubble { background:var(--red-soft) }
+  .stat.h em { background:var(--red-soft); color:var(--red) }
+  .stat.l .bubble { background:var(--gold-soft) }
+  .stat.l em { background:var(--gold-soft); color:#d49b00 }
+  .off .stat { opacity:.55 }
+  .off .stat .bubble, .off .stat em { background:#f0f0f0; color:var(--mute) }
+  .off .stat svg { filter:grayscale(1) }
+
+  /* tombol kecil */
+  .links { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px }
+  .links button { padding:10px 6px; border:2px solid var(--line); border-radius:999px; background:#fff;
+    font:inherit; font-size:12.5px; font-weight:900; color:var(--blue); letter-spacing:.3px; cursor:pointer;
+    box-shadow:0 3px 0 var(--line); transition:transform .08s, box-shadow .08s, background .15s; white-space:nowrap }
+  .links button:hover { background:#f3fbff }
+  .links button:active { transform:translateY(3px); box-shadow:0 0 0 var(--line) }
+  .links button:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+
+  /* toast */
+  .msg { display:table; margin:12px auto 0; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800;
+    background:#3c3c3c; color:#fff; opacity:0; transform:translateY(6px) scale(.95); transition:opacity .2s, transform .2s }
+  .msg.show { opacity:1; transform:none }
+  .msg:empty { display:none }
+
+  @media (prefers-reduced-motion:reduce) {
+    .bob,.duo img,.duo::after,.duo.jump,.duo.wiggle,.duo.droop,.off .duo img { animation:none !important }
+    .msg { transition:none }
+  }
+</style>
+<body>
+<div class="card">
+  <div class="top"><div class="duo" id="duo" tabindex="0" role="img" aria-label="Duo"><div class="bob"><img src="icons/icon128.png" alt=""></div></div></div>
+  <h1 class="name">Duo<span>MAXXX</span></h1>
+  <p class="tag" id="tag">MAXXX mode is on</p>
+
+  <div class="body">
+    <button class="big" id="hearts" role="switch" aria-checked="true"><span class="dot"></span><span id="btnTxt">On</span></button>
+
+    <div class="stats">
+      <div class="stat h">
+        <div class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4b4b" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+        <b>Hearts</b><em id="vHearts">Unlimited</em>
+      </div>
+      <div class="stat l">
+        <div class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc800" d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 11H5L3 8z"/><rect x="5" y="19.5" width="14" height="2" rx="1" fill="#e5a800"/></svg></div>
+        <b>Legendary</b><em id="vLegend">Unlocked</em>
+      </div>
+    </div>
+
+    <div class="links">
+      <button id="reload">↻ Reload tab</button>
+      <button id="open">Open Duolingo</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

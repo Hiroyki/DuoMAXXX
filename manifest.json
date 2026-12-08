@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "DuoMAXXX",
+  "version": "4.5.0",
+  "description": "Unlimited Duolingo hearts and unlocked Legendary levels. Client-side mode, not a real subscription.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.duolingo.com/*",
+        "http://*.duolingo.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.duolingo.com/*",
+        "http://*.duolingo.com/*"
+      ],
+      "js": [
+        "hearts.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DuoMAXXX",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "111",
+  "host_permissions": [
+    "https://*.duolingo.com/*",
+    "http://*.duolingo.com/*"
+  ]
+}

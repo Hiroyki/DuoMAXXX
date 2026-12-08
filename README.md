@@ -71,8 +71,10 @@ hearts.js  (MAIN world)      reads dm_hearts_off ──▶ patches fetch/XHR JSO
 
 ## Credits
 
-Nunito is licensed under the SIL Open Font License; see `fonts/OFL.txt`. The bird icon is Duolingo's mascot, used here for personal builds only.
+Nunito is licensed under the SIL Open Font License; see `fonts/OFL.txt`.
+
+The bird icon is Duolingo's mascot (Duo). It is used as a fan-made icon and is not covered by this project's MIT license; the Duolingo name and mascot belong to Duolingo, Inc.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The license covers the code only.
